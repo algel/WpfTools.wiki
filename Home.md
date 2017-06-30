@@ -1,3 +1,3 @@
 Welcome to the WpfToolset wiki!
 
-[[RUS|ruHome]] [[ENG|enHome]]
+[[RUS|Описание-на-русском-языке]] [[ENG|enHome]]
