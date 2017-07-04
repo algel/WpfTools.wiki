@@ -1,0 +1,77 @@
+=Properties=
+
+==RowDefinitionsScript==
+===Examples:===
+====RowDefinitionsScript="Auto"====
+Equals to  
+ <Grid.RowDefinitions>  
+   <RowDefinition Height="Auto"/>  
+ </Grid.RowDefinitions>
+
+====RowDefinitionsScript="Auto GroupName"====
+Equals to  
+ <Grid.RowDefinitions>  
+   <RowDefinition Height="Auto" SharedSizeGroup="GroupName"/>  
+ </Grid.RowDefinitions>
+
+====RowDefinitionsScript="50 * 150"====
+Equals to  
+ <Grid.RowDefinitions>
+    <RowDefinition MinHeight="50" Width="*" MaxHeight="150"/>
+ </Grid.RowDefinitions>​  
+
+====RowDefinitionsScript="50 * 150 GroupName"====
+Equals to  
+ <Grid.RowDefinitions>
+    <RowDefinition MinHeight="50" Height="*" MaxHeight="150" SharedSizeGroup="GroupName"/>
+ </Grid.RowDefinitions>​  
+
+====RowDefinitionsScript="Auto;Auto;*" or RowDefinitionsScript="[2]Auto;*"====
+Equals to  
+ <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="*"/>
+ </Grid.RowDefinitions>
+
+==ColumnDefinitionsScript==
+===Examples:===
+====ColumnDefinitionsScript="Auto"====
+Equals to  
+ <Grid.ColumnDefinitions>  
+   <ColumnDefinition Width="Auto"/>  
+ </Grid.ColumnDefinitions>
+
+====ColumnDefinitionsScript="Auto GroupName"====
+Equals to 
+ <Grid.ColumnDefinitions>  
+   <ColumnDefinition Width="Auto" SharedSizeGroup="GroupName"/>  
+ </Grid.ColumnDefinitions>
+
+====ColumnDefinitionsScript="50 * 150"====
+Equals to  
+ <Grid.ColumnDefinitions>
+    <ColumnDefinition MinWidth="50" Width="*" MaxWidth="150"/>
+ </Grid.ColumnDefinitions>​
+
+====ColumnDefinitionsScript="50 * 150 GroupName"====
+Equals to  
+ <Grid.ColumnDefinitions>
+    <ColumnDefinition MinWidth="50" Width="*" MaxWidth="150" SharedSizeGroup="GroupName"/>
+ </Grid.ColumnDefinitions>​
+
+====ColumnDefinitionsScript="Auto;Auto;*" or ColumnDefinitionsScript"[2]Auto;*"====
+Equals to  
+ <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="Auto"/>
+    <ColumnDefinition Width="Auto"/>
+    <ColumnDefinition Width="*"/>
+ </Grid.ColumnDefinitions>
+
+==Attached property GridEx.Position==
+Format: "Row Column" "BeginRow-EndRow BeginColumn-EndColumn"
+Examples:
+ GridEx.Position="0 0" Equals to Grid.Row="0" Grid.Column="0"
+ GridEx.Position="1 3" Equals to Grid.Row="1" Grid.Column="3"
+ GridEx.Position="0 1-3" Equals to Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3"
+ GridEx.Position="0-2 3-4" Equals to Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" Grid.ColumnSpan="2"
