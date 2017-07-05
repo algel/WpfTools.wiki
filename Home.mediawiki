@@ -22,3 +22,10 @@ Main components:
 * '''StackGrid''' - inherits [[GridEx]], automatically assigns the Grid.Row and Grid.Column properties to the nested elements in the order of their definition in the markup
 * '''ViewModelCommand''' - implementation of [https://docs.microsoft.com/en-us/dotnet/api/system.windows.input.icommand System.Windows.Input.ICommand] with additional features.
 * '''ViewModelCommandManager''' - container and factory for ViewModelCommand
+<source lang="csharp">
+// Declare command container
+public ViewModelCommandManager Commands{get;}=new ViewModelCommandManager();
+
+// Declare command
+public ICommand MyCommand => Commands[nameof(MyCommand)]??Commands.CreateCommand(nameof(MyCommand), ExecuteMyCommand, CanExecuteMyCommand);
+</source>
