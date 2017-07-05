@@ -9,7 +9,7 @@ Main components:
 * '''CollectionView{T}''' - generic version of [https://docs.microsoft.com/en-us/dotnet/api/system.windows.data.collectionview CollectionView]
 * '''IndexProperty''' - allows you to define indexed properties (from 1 to 3 dimensions)
 <source lang="csharp">
- public IndexProperty<int,int,string> NameByIndex{get;}=new IndexProperty<int,int>(GetNameByIndex, SetNameByIndex);
+ public IndexProperty<int,int,string> NameByIndex{get;}=new IndexProperty<int,int,string>(GetNameByIndex, SetNameByIndex);
  private string GetNameByIndex(int x, int y) { /*...*/}
  private void SetNameByIndex(int x, int y, string value) { /*...*/ }
  /*...*/
