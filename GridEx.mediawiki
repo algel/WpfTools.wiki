@@ -69,7 +69,7 @@ Equals to
     <ColumnDefinition MinWidth="50" Width="*" MaxWidth="150" SharedSizeGroup="GroupName"/>
  </Grid.ColumnDefinitions>​
 </source>
-====ColumnDefinitionsScript="Auto;Auto;*" or ColumnDefinitionsScript"[2]Auto;*"====
+====ColumnDefinitionsScript="Auto;Auto;*" or ColumnDefinitionsScript="[2]Auto;*"====
 Equals to  
 <source lang="xaml">
  <Grid.ColumnDefinitions>
