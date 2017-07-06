@@ -1,0 +1,7 @@
+Inherits [[GridEx]], automatically assigns the Grid.Row and Grid.Column properties to the nested elements in the order of their definition in the markup. The algorithm fills the value of the attached properties Grid.Row and Grid.Column (taking into account Grid.RowSpan and Grid.ColumnSpan) for the children.
+The idea and implementation are partly borrowed from the [https://github.com/Catel/Catel '''Catel project'''].
+
+Attached properties:
+* '''IsRowBreak''' - the next element after that will be placed on a new line.
+* '''StretchToLastColumn''' - the element takes up all space from the current cell to the end of the line, and the next element will be placed from a new line.
+* '''DisableAutoAllocation''' - the distribution algorithm will skip this element. Thus, the developer must set the value of the Grid.Row and Grid.Column properties.
