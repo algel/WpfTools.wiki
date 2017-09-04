@@ -1,0 +1,17 @@
+__NOTOC__
+==Implementation of [https://docs.microsoft.com/en-us/dotnet/api/system.windows.input.icommand System.Windows.Input.ICommand] for use with MVVM pattern.==
+
+===Events===
+* '''CommandExecuting''' - raised before execute command logic
+* '''CommandExecuted''' - raised after execute command logic
+
+===Methods===
+* '''void Execute()''' - run command without arguments
+* '''Task ExecuteAsync()''' - run command asynchronously without arguments
+* '''Task ExecuteAsync(object arg)''' - run command asynchronously with arguments
+* '''bool CanExecute()''' - determines whether the command can execute in its current state.
+* '''void RaiseCanExecuteChanged()''' - raise event CanExecuteChanged
+
+===Properties===
+* '''bool IsExecuting''' - true if command currently executing
+* '''bool IsAsync''' - true if command initialized with Func<Task> or Func<Object, Task>
