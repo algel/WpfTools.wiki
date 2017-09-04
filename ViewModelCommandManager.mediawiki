@@ -1,0 +1,59 @@
+__NOTOC__
+==Container and factory for ViewModelCommand==
+
+===Properties===
+* '''this[string]''' - returns ViewModelCommand instance by registered name
+
+<source lang="csharp">
+public class MyClass
+{
+    public ViewModelCommandManager Commands { get; } = new ViewModelCommandManager();
+
+    public MyClass()
+    {
+        Commands.CreateCommand("MyCommand", ExecuteMyCommand, CanExecuteMyCommand);
+    }
+
+    private void ExecuteMyCommand() { /*command logic*/ }
+
+    private bool CanExecuteMyCommand() { /*some logic*/ }
+
+    public void SomeMethod()
+    {
+        // some logic
+        var command = Commands["MyCommand"];
+        if(command.CanExecute())
+            command.Execute();
+    }
+}
+</source>
+
+in xaml
+<source lang="xml">
+<Button Content="My button" Command="{Binding Commands[MyCommand]}" />
+</source>
+
+===Events===
+* '''CommandExecuting''' - raises before any of registered commands executing
+* '''CommandExecuted''' - raises after executing any of registered command
+These two events give a lot of scope for implementing different scenarios from simple logging of commands execution, to the View reaction to the fact of execution of the command of interest.
+
+===Methods===
+* '''CreateCommand(string name)''' - регистрирует и возвращает простую команду, которая ничего не делает, но порождает события CommandExecuting и CommandExecuted. Может быть полезна для реализации сценария запуска какого-либо действия на View
+* '''CreateCommand(string name, Action executeMethod)'''
+* '''CreateCommand(string name, Action&lt;object&gt; executeMethod)'''
+* '''CreateCommand(string name, Action executeMethod, Func&lt;bool&gt; canExecuteMethod)'''
+* '''CreateCommand(string name, Action&lt;object&gt; executeMethod, Func&lt;object, bool&gt; canExecuteMethod)'''
+* '''CreateCommand(string name, Func&lt;Task&gt; executeMethod, Action&lt;Task, Exception&gt; exceptionHandlerMethod)'''
+* '''CreateCommand(string name, Func&lt;object, Task&gt; executeMethod, Action&lt;Task, Exception&gt; exceptionHandlerMethod)'''
+* '''CreateCommand(string name, Func&lt;Task&gt; executeMethod, Func&lt;bool&gt; canExecuteMethod, Action&lt;Task, Exception&gt; exceptionHandlerMethod)'''
+* '''CreateCommand(string name, Func&lt;object, Task&gt; executeMethod, Func&lt;object, bool&gt; canExecuteMethod, Action&lt;Task, Exception&gt; exceptionHandlerMethod)'''
+
+===Extension methods===
+The extension methods implement an alternate API for registering commands using the C # language features (optional parameters and the CallerMemberName attribute), for example:
+
+<source lang="csharp">
+public IViewModelCommand MyCommand => Commands.Get() ?? Commands.CreateCommand(ExecuteMyCommand, CanExecuteMyCommand);
+</source>
+
+This example demonstrates the declaration of the MyCommand property with a lazy initialization of the value by registering a new command with an implicit name that matches the name of the "MyCommand" property.
