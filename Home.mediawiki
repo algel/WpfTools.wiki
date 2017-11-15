@@ -26,4 +26,6 @@ public ViewModelCommandManager Commands{get;}=new ViewModelCommandManager();
 
 // Declare command
 public ICommand MyCommand => Commands[nameof(MyCommand)]??Commands.CreateCommand(nameof(MyCommand), ExecuteMyCommand, CanExecuteMyCommand);
+// OR
+public ICommand MyCommand => Commands.Get() ?? Commands.CreateCommand(ExecuteMyCommand, CanExecuteMyCommand);
 </source>
