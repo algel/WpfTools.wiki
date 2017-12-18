@@ -1,6 +1,6 @@
-Welcome to the WpfToolset wiki!
+Welcome to the Algel.WpfTools wiki!
 
-The WpfToolset library is a set of components used by me when developing desktop WPF applications
+The Algel.WpfTools library is a set of components used by me when developing desktop WPF applications
 
 Main components:
 * '''ObservableCollectionEx{T}''' - inherits [https://docs.microsoft.com/en-us/dotnet/api/system.collections.objectmodel.observablecollection-1 ObservableCollection] and allows you to disable change notifications (for bulk changes) and provides information about added and deleted items between disabling and enabling notifications.
@@ -15,7 +15,7 @@ Main components:
 </source>
 * '''[[GridEx]]''' - inherits [https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid System.Windows.Controls.Grid], in addition it allows you to describe the rows and columns of the table using a string, for example:
 <source lang="xml">
- <wt:GridEx RowDefinitionsScript="[3]Auto;*" ColumnDefinitionScript="Auto;*">
+ <awt:GridEx RowDefinitionsScript="[3]Auto;*" ColumnDefinitionScript="Auto;*">
 </source>
 * '''[[StackGrid]]''' - inherits [[GridEx]], automatically assigns the Grid.Row and Grid.Column properties to the nested elements in the order of their definition in the markup
 * '''[[ViewModelCommand]]''' - implementation of [https://docs.microsoft.com/en-us/dotnet/api/system.windows.input.icommand System.Windows.Input.ICommand] with additional features.
